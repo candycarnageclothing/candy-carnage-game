@@ -1541,8 +1541,18 @@ let SEASON=[
   {from:"11-19",to:"11-23",lines:[{e:"calm",t:"the owner's been waiting for that game since he had side bangs."},{e:"calm",t:"it's been a long time."}]},
   {from:"11-20",to:"11-23",live:1,lines:[{e:"happy",t:"the hoodies are finally live. the owner's been pacing since 6am."},{e:"calm",t:"he says he wasn't. he was."}]},
   {from:"11-20",to:"11-23",live:1,lines:[{e:"calm",t:"pre-orders are open. when they close, that's it."},{e:"annoyed",t:"no restock. you know the rules."}]},
-  {from:"11-20",to:"11-23",live:1,lines:[{e:"happy",t:"raspberry rapture or nuclear nectar. pick a side."},{e:"calm",t:"or don't. i'm not your boss."}]}
+  {from:"11-20",to:"11-23",live:1,lines:[{e:"happy",t:"raspberry rapture or nuclear nectar. pick a side."},{e:"calm",t:"or don't. i'm not your boss."}]},
+  {from:"11-26",to:"11-26",live:1,lines:[{e:"calm",t:"my boss offered to drop off a turkey plate."},{e:"happy",t:"i told him to bring taco bell instead."},{e:"annoyed",t:"he said that's not thanksgiving."},{e:"calm",t:"it's my thanksgiving."}]},
+  {from:"11-26",to:"11-26",lines:[{e:"calm",t:"we're closed for black friday tomorrow. kidding. we never close."},{e:"annoyed",t:"i'll be here. obviously."}]}
 ];
+/* today-only lines that tag onto the greeting (month is 1-12) */
+const TODAY=[{md:"11-26",lines:[
+  {e:"happy",t:"oh, and happy thanksgiving."},
+  {e:"calm",t:"yes, i'm working. i work every holiday."},
+  {e:"annoyed",t:"actually i work every day. don't think about it."},
+  {e:"calm",t:"so why are you here? is your family being lame?"},
+  {e:"happy",t:"either way, it's cool. it's dead in here. you saved me from counting ceiling tiles."}]}];
+function todayLines(){ const d=new Date(), md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); const t=TODAY.find(x=>x.md===md); return t?t.lines:null; }
 /* ===== lines from MothVoxBox =====
    If moth-lines.json sits next to the game (exported from MothVoxBox and uploaded to GitHub),
    it replaces the built-in script. If it's missing, the lines above are used. */
@@ -1668,6 +1678,7 @@ enter.rpg=()=>{
   else if(st.visits===2) intro=[{e:"happy",t:"back again. cool."},{e:"calm",t:"the shelves didn't change. okay, they did a little."}];
   else if(st.visits===3) intro=[{e:"calm",t:"third visit. you're basically a regular."},{e:"happy",t:"regulars get nothing. but it's nice to be one."}];
   else intro=[pick([{e:"happy",t:"hey. music's on, lights are on. browse."},{e:"calm",t:"oh hey. you again. good."},{e:"happy",t:"welcome back. i swept. kind of."},{e:"calm",t:"hey. door still sticks. you made it though."}])];
+  const tl=todayLines(); if(tl&&!st.todaySaid){ st.todaySaid=1; intro=intro.concat(tl.map((l,i)=>i===0&&st.met&&st.visits>1?Object.assign({},l,{t:"happy thanksgiving, by the way."}):l)); }
   later(()=>say(intro,()=>hub(st.visits===1?"so. what do you need?":null)),reduce?500:2400);
 };
 function leave(){
