@@ -380,6 +380,20 @@ html,body{overflow-x:hidden}
 #cclose{background:transparent;color:#16120e;border:2px solid #16120e}
 
 /* skip + exit */
+/* ---------- notice ticker (dates set in TICKER below) ---------- */
+#ticker{display:none;position:fixed;left:0;right:0;top:0;z-index:360;height:calc(28px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;background:#0b0618;border-bottom:2px solid #ff38e4;box-shadow:0 0 14px rgba(255,56,228,.55);overflow:hidden;pointer-events:none}
+body.tk{--tk:calc(28px + env(safe-area-inset-top,0px))}
+body.tk #ticker{display:block}
+#ticker .tkr{display:flex;width:max-content;height:26px;align-items:center;animation:tkr 40s linear infinite}
+#ticker span{font:15px/1 var(--f-game),monospace;color:#fff;white-space:nowrap;padding-right:1.4em;letter-spacing:.06em;text-shadow:0 0 6px #ff38e4}
+#ticker span.sep{color:#ff38e4}
+#ticker b{color:#d6ff0a;font-weight:normal;text-shadow:0 0 6px #b8ff00}
+@keyframes tkr{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#ticker .tkr{animation:none}}
+body.tk .screen.full{top:var(--tk)}
+body.tk .skip,body.tk > #money,body.tk > #tune{top:calc(12px + var(--tk))}
+body.tk > #jukebox{top:calc(12px + var(--tk) + 57px)}
+body.tk .room{padding-top:48px}
 .skip{all:unset;cursor:pointer;position:fixed;z-index:350;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));
   font:11px/1 var(--f-sys);letter-spacing:.22em;color:#fff;padding:11px 14px;background:linear-gradient(180deg,var(--win1),var(--win2));border:2px solid var(--winedge);border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.4)}
 .skip:hover,.skip:focus-visible{color:#fff2a8;outline:none;box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 0 3px var(--slime)}
@@ -854,6 +868,14 @@ body.zooming > #money{display:none !important}
   <p class="note">Turn your sound on. Arrow keys and Enter to move and select, Esc to go back, or just click. Your second visit skips the entrance. <button id="forget" style="all:unset;cursor:pointer;color:#c9c4ff;text-decoration:underline">Replay the entrance</button></p>
 </div>
 </div></div>
+<div id="ticker" role="status"><div class="tkr"></div></div>
+<script>{
+/* scrolling notice: shows only between from and to (MM-DD, same year). <b>..</b> = green */
+const TICKER=[{from:"11-29",to:"12-04",items:["heads up: the owner's on vacation","tees ordered now ship out <b>saturday 12/5</b>","thanks for your patience"]}];
+const d=new Date(),md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),t=TICKER.find(x=>md>=x.from&&md<=x.to);
+if(t){const one=t.items.map(x=>"<span>"+x+"</span><span class=\"sep\">&#9733;</span>").join(""),half=one+one+one;
+document.querySelector("#ticker .tkr").innerHTML=half+half;document.body.classList.add("tk");}
+}</script>
 <button class="skip" id="skip">SKIP TO SHOP &#9656;&#9656;</button>
 <div id="nudge" role="status" aria-live="polite" hidden></div>
 <div class="flash" id="flash"></div>
