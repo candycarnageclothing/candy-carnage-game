@@ -1562,6 +1562,12 @@ const TODAY=[{md:"11-26",lines:[
   {e:"annoyed",t:"actually i work every day. don't think about it."},
   {e:"calm",t:"so why are you here? is your family being lame?"},
   {e:"happy",t:"either way, it's cool. it's dead in here. you saved me from counting ceiling tiles."}]}];
+/* shipping notice that tags onto the greeting between two dates (MM-DD, same year) */
+const NOTICE=[{from:"11-29",to:"12-04",help:"skipping straight to the stuff. heads up: tees ship out saturday 12/5.",lines:[
+  {e:"calm",t:"heads up. the owner's on vacation this week."},
+  {e:"calm",t:"tees ordered now ship out saturday, december 5th."},
+  {e:"annoyed",t:"he left me in charge of the shop. not the shipping. i don't even know where the tape is."}]}];
+function noticeNow(){ const d=new Date(), md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); return NOTICE.find(x=>md>=x.from&&md<=x.to)||null; }
 function todayLines(){ const d=new Date(), md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); const t=TODAY.find(x=>x.md===md); return t?t.lines:null; }
 /* ===== lines from MothVoxBox =====
    If moth-lines.json sits next to the game (exported from MothVoxBox and uploaded to GitHub),
@@ -1675,7 +1681,7 @@ enter.rpg=()=>{
   face("calm"); st.visits++;
   if(!st.skip&&!st.returning&&!reduce){ waves(); const d=$("door"); d.hidden=false; d.querySelectorAll(".dwrap,.dshut").forEach(e=>{ e.style.animation="none"; void e.offsetWidth; e.style.animation=""; }); sfx("door"); setTimeout(()=>{ d.hidden=true; },3750); }
   if(bgmWhere&&curDisc().tracks.includes(bgmTrack)){ bgmWhere="rpg"; bgmVol(.25); jbSync(); } else later(()=>playBGM("rpg",.25,SHOP_TRACK),200);
-  if(st.skip){ st.skip=false; st.met=true; later(()=>{ openShop(); $("help").textContent="skipping straight to the stuff. respect."; },350); return; }
+  if(st.skip){ st.skip=false; st.met=true; later(()=>{ openShop(); const nn=noticeNow(); $("help").textContent=nn?nn.help:"skipping straight to the stuff. respect."; },350); return; }
   if(st.returning){ st.returning=false; st.met=true; later(()=>say([{e:"happy",t:"oh. you're back."},{e:"calm",t:"i kept the lights on. and your spot."}],()=>hub()),500); return; }
   let intro;
   if(!st.met) intro=[
@@ -1688,6 +1694,7 @@ enter.rpg=()=>{
   else if(st.visits===2) intro=[{e:"happy",t:"back again. cool."},{e:"calm",t:"the shelves didn't change. okay, they did a little."}];
   else if(st.visits===3) intro=[{e:"calm",t:"third visit. you're basically a regular."},{e:"happy",t:"regulars get nothing. but it's nice to be one."}];
   else intro=[pick([{e:"happy",t:"hey. music's on, lights are on. browse."},{e:"calm",t:"oh hey. you again. good."},{e:"happy",t:"welcome back. i swept. kind of."},{e:"calm",t:"hey. door still sticks. you made it though."}])];
+  const nn=noticeNow(); if(nn&&!st.noticeSaid){ st.noticeSaid=1; intro=intro.concat(nn.lines); }
   const tl=todayLines(); if(tl&&!st.todaySaid){ st.todaySaid=1; intro=intro.concat(tl.map((l,i)=>i===0&&st.met&&st.visits>1?Object.assign({},l,{t:"happy thanksgiving, by the way."}):l)); }
   later(()=>say(intro,()=>hub(st.visits===1?"so. what do you need?":null)),reduce?500:2400);
 };
