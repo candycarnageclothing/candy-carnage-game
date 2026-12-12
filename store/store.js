@@ -12,6 +12,14 @@
     "NO RESTOCKS",
     "BE KIND. <b>REWIND.</b>"
   ];
+  // Neon Rave takeover: switches Mon 12/14 7am Phoenix
+  if (Date.now() >= Date.parse("2026-12-14T07:00:00-07:00")) BAR_TEXT = [
+    "<b>NEON RAVE</b> TAKEOVER",
+    "CANDEMONIUM HOODIES IN STOCK",
+    "SHIPPING NOW",
+    "LIMITED SIZES",
+    "NO RESTOCKS"
+  ];
   var BACK_LABEL = "BACK TO THE GAME";
 
   var onGame = !!document.getElementById("cc-game");   // the home page is the game itself
