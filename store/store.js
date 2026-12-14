@@ -44,6 +44,7 @@
     ["3D Deadheart Model", "Zeeshan Mahmood", "https://www.fiverr.com/zeesh4n_mehmood"],
     ["Game Theme \u201CSugar Rush\u201D", "Handanu", "https://www.fiverr.com/handanu"],
     ["PS1 Paranormal Soundtrack & Shop Theme", "Bert, Bit by Bit Sound", "https://bit-by-bit-sound.itch.io/"],
+    ["Neon Rave Soundtrack", "Hazard Pay", "https://itch.io/profile/hazardpay"],
     ["Console, Game Disc & Other Assets", "Candy Carnage Clothing", "", "Deadheart sugar crystals, color and animation"],
     ["Created & Directed By", "Candy Carnage Clothing", ""],
     ["Programming", "", "", "Built with AI assistance (Claude)"]
