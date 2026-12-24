@@ -924,7 +924,7 @@ html.rave #s-title>.stars{position:absolute;z-index:0;inset:0}
 <script>{
 /* scrolling notice: shows only between from and to (MM-DD, same year). <b>..</b> = green */
 const TICKER=[{from:"11-29",to:"12-04",items:["heads up: the owner's on vacation","tees ordered now ship out <b>saturday 12/5</b>","thanks for your patience"]},
-  {from:"12-14",to:"12-27",rave:1,items:["<b>NEON RAVE TAKEOVER</b>","candemonium hoodies in stock + shipping now","<b>candemonium stickers</b> coming soon","limited sizes, no restocks"]}];
+  {from:"12-14",to:"12-27",rave:1,items:["<b>NEON RAVE TAKEOVER</b>","candemonium hoodies in stock + shipping now","<b>candemonium stickers</b> out now","limited sizes, no restocks"]}];
 const rv=Date.now()>=Date.parse("2026-12-14T07:00:00-07:00")||/[?&]rave=1/.test(location.search);
 const d=new Date(),md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),t=TICKER.find(x=>(x.rave?rv&&md<="12-27":md>=x.from&&md<=x.to));
 if(t){const one=t.items.map(x=>"<span>"+x+"</span><span class=\"sep\">&#9733;</span>").join(""),half=one+one+one;
@@ -1555,9 +1555,9 @@ let inHub=false, idleT=null, talkDeck=[];
 /* ---------- her back catalog ---------- */
 const NAME2=[{e:"happy",t:"oh! i remember why i'm called moth."},{e:"calm",t:"i always wear my goggles. i ride my scooter to work."},{e:"happy",t:"my bestie said i look like a moth in them. pretty sure that was it."},{e:"calm",t:"yeah. that was it."}];
 const NAME1=[{e:"calm",t:"why is my name moth?"},{e:"calm",t:"..."},{e:"annoyed",t:"wow. i actually don't remember.",fx:()=>{ if(!st.mothQ){ st.mothQ=1; talkDeck.splice(Math.min(talkDeck.length,2+Math.floor(Math.random()*3)),0,NAME2); } }}];
-const PREORDER=RAVE?[{e:"happy",t:"the hoodies are here. in hand. two boxes, i counted them twice."},{e:"calm",t:"buy one and it ships. no waiting around. sizes are limited, that's all the selling i'm doing today."}]:PRE?[{e:"calm",t:"the hoodies open for pre-order friday the 20th."},{e:"calm",t:"sizes are limited. that's all the selling i'm doing today."}]
+const PREORDER=RAVE?[{e:"happy",t:"the hoodies are here. in hand. two boxes, i counted them twice."},{e:"calm",t:"buy one and it ships. no waiting around. sizes are limited."},{e:"happy",t:"oh and the stickers are in too. 4 inch hearts, one for each hoodie. that's all the selling i'm doing today."}]:PRE?[{e:"calm",t:"the hoodies open for pre-order friday the 20th."},{e:"calm",t:"sizes are limited. that's all the selling i'm doing today."}]
   :[{e:"happy",t:"the hoodies are live. pre-order only, and sizes are limited."},{e:"calm",t:"that's all the selling i'm doing today."}];
-const NECKLACE=[{e:"happy",t:"oh, this necklace? i make my own jewelry. i made this."},{e:"calm",t:"it's the candy carnage deadheart."},{e:"calm",t:"i showed the owner. he seemed to like it, but he's not sure it'd sell."},{e:"happy",t:"you should tell him you like it too."}];
+const NECKLACE=[{e:"happy",t:"oh, my necklace? i made it. it's the candy carnage deadheart."},{e:"calm",t:"the owner wasn't sure it'd sell. then he posted a video of the deadheart spinning and people lost it."},{e:"happy",t:"so now he's actually thinking about making these. we did it!"},{e:"calm",t:"\"we.\" i mean me. and everybody who hit share. thanks for that."}];
 /* important lines: the pre-order note once per visit; the name story and the necklace until they've been heard once */
 const TALK=[
   [{e:"calm",t:"check the hood lining on the hoodies. skulls, knuckles."},{e:"happy",t:"nobody sees it but you'll know. that's the best kind of detail."}],
@@ -1649,10 +1649,24 @@ let SEASON=[
   {from:"11-27",to:"11-27",lines:[{e:"calm",t:"everyone's screaming deals at you today. i'm not gonna do that."},{e:"happy",t:"you know where the shop button is."}]},
   {from:"11-27",to:"11-27",lines:[{e:"calm",t:"lunch was a leftover turkey sandwich."},{e:"happy",t:"kidding. taco bell again."}]},
   {from:"11-28",to:"11-28",lines:[{e:"calm",t:"it's small business saturday."},{e:"happy",t:"this business is extremely small. it's me and a mop."}]},
-  {from:"11-30",to:"11-30",lines:[{e:"calm",t:"cyber monday. the whole internet is yelling at you today."},{e:"happy",t:"i'm part of the internet. i'm whispering."}]}
+  {from:"11-30",to:"11-30",lines:[{e:"calm",t:"cyber monday. the whole internet is yelling at you today."},{e:"happy",t:"i'm part of the internet. i'm whispering."}]},
+  {from:"12-24",to:"12-25",lines:[{e:"calm",t:"my mom asked what i want for christmas."},{e:"happy",t:"i said a scooter helmet that doesn't mess up my hair."},{e:"annoyed",t:"she said that doesn't exist. she's right."}]},
+  {from:"12-24",to:"12-25",lines:[{e:"calm",t:"the owner got me a gift card."},{e:"happy",t:"taco bell. he knows me."}]},
+  {from:"12-24",to:"12-25",lines:[{e:"calm",t:"my christmas playlist is just sad songs with sleigh bells on them."},{e:"happy",t:"emo christmas. it slaps."}]},
+  {from:"12-24",to:"12-25",lines:[{e:"calm",t:"if you're hiding from relatives again, the safe space is still open."},{e:"happy",t:"i kept your spot warm."}]},
+  {from:"12-24",to:"12-24",lines:[{e:"calm",t:"santa comes tonight. i'm leaving out hot cheetos."},{e:"annoyed",t:"if he doesn't eat them, that's on him."}]}
 ];
 /* today-only lines that tag onto the greeting (month is 1-12) */
-const TODAY=[{md:"11-26",lines:[
+const TODAY=[{md:"12-24",again:"merry christmas eve, by the way.",lines:[
+  {e:"happy",t:"oh, and merry christmas eve."},
+  {e:"calm",t:"yes, i'm working. the owner said i could close early. i didn't."},
+  {e:"annoyed",t:"the mall's been playing the same six christmas songs on a loop. i've heard mariah four times since lunch."},
+  {e:"happy",t:"anyway. it's quiet in here. stay as long as you want."}]},
+{md:"12-25",again:"merry christmas, by the way.",lines:[
+  {e:"happy",t:"oh, and merry christmas."},
+  {e:"calm",t:"you're on a clothing website on christmas. i'm working at one. we're the same."},
+  {e:"happy",t:"if somebody got you gift money, i know a place. kidding. kind of."}]},
+{md:"11-26",again:"happy thanksgiving, by the way.",lines:[
   {e:"happy",t:"oh, and happy thanksgiving."},
   {e:"calm",t:"yes, i'm working. i work every holiday."},
   {e:"annoyed",t:"actually i work every day. don't think about it."},
@@ -1664,6 +1678,7 @@ const NOTICE=[{from:"11-29",to:"12-04",help:"skipping straight to the stuff. hea
   {e:"calm",t:"tees ordered now ship out saturday, december 5th."},
   {e:"annoyed",t:"he left me in charge of the shop. not the shipping. i don't even know where the tape is."}]}];
 function noticeNow(){ const d=new Date(), md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); return NOTICE.find(x=>md>=x.from&&md<=x.to)||null; }
+function todayAgain(){ const d=new Date(), md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); const t=TODAY.find(x=>x.md===md); return t&&t.again; }
 function todayLines(){ const d=new Date(), md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); const t=TODAY.find(x=>x.md===md); return t?t.lines:null; }
 /* ===== lines from MothVoxBox =====
    If moth-lines.json sits next to the game (exported from MothVoxBox and uploaded to GitHub),
@@ -1792,7 +1807,7 @@ enter.rpg=()=>{
   else if(st.visits===3) intro=[{e:"calm",t:"third visit. you're basically a regular."},{e:"happy",t:"regulars get nothing. but it's nice to be one."}];
   else intro=[pick([{e:"happy",t:"hey. music's on, lights are on. browse."},{e:"calm",t:"oh hey. you again. good."},{e:"happy",t:"welcome back. i swept. kind of."},{e:"calm",t:"hey. door still sticks. you made it though."}])];
   const nn=noticeNow(); if(nn&&!st.noticeSaid){ st.noticeSaid=1; intro=intro.concat(nn.lines); }
-  const tl=todayLines(); if(tl&&!st.todaySaid){ st.todaySaid=1; intro=intro.concat(tl.map((l,i)=>i===0&&st.met&&st.visits>1?Object.assign({},l,{t:"happy thanksgiving, by the way."}):l)); }
+  const tl=todayLines(); if(tl&&!st.todaySaid){ st.todaySaid=1; intro=intro.concat(tl.map((l,i)=>i===0&&st.met&&st.visits>1?Object.assign({},l,{t:todayAgain()||l.t}):l)); }
   later(()=>say(intro,()=>hub(st.visits===1?"so. what do you need?":null)),reduce?500:2400);
 };
 function leave(){
@@ -1828,7 +1843,7 @@ if(RAVE){ /* Neon Rave takeover: hoodies are in stock, planes tees retire, stick
   PRODUCTS.splice(2,0,{n:"CANDEMONIUM STICKERS",match:[["sticker"]],price:"$5",tag:"NEW",img:"stickers",sticker:true,nochart:true,sizes:[["RAPTURE",1],["NECTAR",1],["2-PACK",1]],oprice0:{"RAPTURE":"$5","NECTAR":"$5","2-PACK":"$8"},oprice:{"RAPTURE":"$5","NECTAR":"$5","2-PACK":"$8"},vimg:{"RAPTURE":"stickersR","NECTAR":"stickersN","2-PACK":"stickers"},
     line:"stickers. they're still on their way here. the owner checks the tracking like it's a heart monitor.",e:"calm",liveline:"the owner made stickers. 4 inches. i already stole two.",
     olines:{"RAPTURE":"the halo one. it's holier than me.","NECTAR":"the toxic one. it has eyes. they follow you.","2-PACK":"both. obviously both."}});
-  { const sk=PRODUCTS.find(q=>q.sticker); sk.tag="SOON"; sk.price="COMING SOON"; sk.missing=true; sk.sizes=sk.sizes.map(([z])=>[z,false]); }
+  { const sk=PRODUCTS.find(q=>q.sticker); sk.line=sk.liveline; sk.e="happy"; } /* stickers are live; Big Cartel data still decides stock */
 }
 function holdSoon(p){ p.tag="FRI 11.20"; p.price="COMING 11.20"; p.missing=true; p.sizes=p.sizes.map(([z])=>[z,false]); p.line=p.preline; }
 if(PRE) PRODUCTS.forEach(p=>{ if(p.soon) holdSoon(p); });

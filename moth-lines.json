@@ -58,19 +58,19 @@
    "lines": [
     {
      "e": "happy",
-     "t": "oh, this necklace? i make my own jewelry. i made this."
+     "t": "oh, my necklace? i made it. it's the candy carnage deadheart."
     },
     {
      "e": "calm",
-     "t": "it's the candy carnage deadheart."
-    },
-    {
-     "e": "calm",
-     "t": "i showed the owner. he seemed to like it, but he's not sure it'd sell."
+     "t": "the owner wasn't sure it'd sell. then he posted a video of the deadheart spinning and people lost it."
     },
     {
      "e": "happy",
-     "t": "you should tell him you like it too. maybe he'll start selling them?"
+     "t": "so now he's actually thinking about making these. we did it!"
+    },
+    {
+     "e": "calm",
+     "t": "\"we.\" i mean me. and everybody who hit share. thanks for that."
     }
    ]
   },
